@@ -1,0 +1,10 @@
+package com.rinconcitochinchano.backend_sistema.repository;
+
+import com.rinconcitochinchano.backend_sistema.entity.Ordenes;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface OrdenesRepository extends JpaRepository <Ordenes, Integer> {
+    List<Ordenes> findByEstado(boolean a);
+}

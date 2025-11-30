@@ -1,0 +1,195 @@
+<section>
+  @if (mensaje) {
+  <div class="alert alert-success toast-notification" role="alert">{{mensaje}}</div>
+  }
+  @if(mensajeError){
+  <div class="alert alert-danger toast-notification" role="alert"><i class="bi bi-exclamation-diamond-fill"></i>
+    {{mensajeError}}
+  </div>
+  }
+  <div class="parent">
+    <app-side-bar></app-side-bar>
+    <div class="div2">
+      <div class="inicio">
+        <h3>Gestión de Usuarios</h3>
+        <p>Administra al personal del restaurante</p>
+      </div>
+
+      <div class="formUser">
+        <form class="row g-3 needs-validation" [formGroup]="empleadosForm" (ngSubmit)="createEmpleado()">
+          <div class="col-md-4 position-relative">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" class="form-control" formControlName="nombre" name="nombre"
+              placeholder="Solo caracteres (letras)"
+              [ngClass]="{'is-invalid': fp['nombre'].invalid && (fp['nombre'].touched || submitted)}">
+          </div>
+          <div class="col-md-4 position-relative">
+            <label for="apellidoP" class="form-label">Apellido paterno</label>
+            <input type="text" class="form-control" formControlName="apellidoP" name="apellidoP"
+              placeholder="Solo caracteres (letras)"
+              [ngClass]="{'is-invalid': fp['apellidoP'].invalid && (fp['apellidoP'].touched || submitted)}">
+          </div>
+          <div class="col-md-4 position-relative">
+            <label for="apellidoM" class="form-label">Apellido materno</label>
+            <input type="text" class="form-control" formControlName="apellidoM" name="apellidoM"
+              placeholder="Solo caracteres (letras)"
+              [ngClass]="{'is-invalid': fp['apellidoM'].invalid && (fp['apellidoM'].touched || submitted)}">
+          </div>
+          <div class="col-md-4 position-relative">
+            <label for="nroDoc" class="form-label">Documento de identidad</label>
+            <div class="input-group mb-3">
+              <select field="" class="form-select" aria-label="Default select example" formControlName="tipoDoc"
+                 [ngClass]="{'is-invalid': fp['tipoDoc'].invalid && (fp['tipoDoc'].touched || submitted)}">
+                <option>Seleccionar</option>
+                <option value="DNI">DNI</option>
+                <option value="CE">CE</option>
+                <option value="RUC">RUC</option>
+              </select>
+              <input type="text" class="form-control" formControlName="nroDoc" name="nroDoc"
+                aria-label="Sizing example input" aria-describedby="inputGroup-sizing-default"
+                [ngClass]="{'is-invalid': fp['nroDoc'].invalid && (fp['nroDoc'].touched || submitted)}">
+            </div>
+          </div>
+          <div class="col-md-4 position-relative">
+            <label for="telefono" class="form-label">Telefono</label>
+            <input type="text" class="form-control" formControlName="telefono" name="telefono"
+              [ngClass]="{'is-invalid': fp['telefono'].invalid && (fp['telefono'].touched || submitted)}">
+          </div>
+          <div class="col-md-4 position-relative">
+            <label for="idRol" class="form-label">Rol</label>
+            <select class="form-select" formControlName="idRol"
+              [ngClass]="{'is-invalid': fp['idRol'].invalid && (fp['idRol'].touched || submitted)}">
+              @for (rol of roles; track $index) {
+              <option value="{{rol.idRol}}">{{rol.nombreRol}}</option>
+              }
+            </select>
+          </div>
+          <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+            <button class="btn btn-warning" type="submit">Agregar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tablaView">
+        <h5><i class="fa-solid fa-users"></i>Usuarios agregados</h5>
+        <table class="table mt-3">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Apellido paterno</th>
+              <th scope="col">Apellido materno</th>
+              <th scope="col">Nro Doc</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col">Rol</th>
+              <th scope="col" colspan="2">ACCIÓN</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (empleado of empleadosItem; track $index) {
+            <tr>
+              <td>{{empleado.idEmpleado}}</td>
+              <td>{{empleado.nombre}}</td>
+              <td>{{empleado.apellidoP}}</td>
+              <td>{{empleado.apellidoM}}</td>
+              <td>{{empleado.nroDoc}}</td>
+              <td>{{empleado.telefono}}</td>
+              <td>{{empleado.nombreRol}}</td>
+              <td>
+                <button class="btn btn-info me-2" (click)="editarEmpleado(empleado)"><i class="bi bi-pencil-square"></i></button>
+                <button class="btn btn-danger me-2" (click)="deleteEmpleado(empleado)"><i class="bi bi-trash3-fill"></i></button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        <div class="row">
+          <div class="col-xs-12 col-12">
+            <pagination [totalItems]="empleados.length" [itemsPerPage]="itemsPerPage"
+              [previousText]="'&laquo; Anterior'" [nextText]="'Siguiente &raquo;'" (pageChanged)="pageChanged($event)">
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div #modalEmpleado class="modal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+          <div class="modal-header">
+            <h5 class="modal-title">Editar datos  del Empleado</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <form [formGroup]="modalEmpleadoForm" (ngSubmit)="updateEmpleado()">
+              <div class="mb-3">
+                <div class="mb-3">
+                  <label for="nroDoc" class="form-label">Nro. Documento</label>
+                  <input type="text"  class="form-control" formControlName="nroDoc" id="nroDoc" name="nroDoc"
+                     [ngClass]="{'is-invalid': fm['nroDoc'].invalid && (fm['nroDoc'].touched || submitted)}">
+                </div>
+                <div class="col-md-4 position-relative">
+                  <div class="mb-3">
+                    <select class="form-select" aria-label="Default select example" aria-readonly="false"
+                    formControlName="tipoDoc" id="tipoDoc" name="tipoDoc"
+                     [ngClass]="{'is-invalid': fm['tipoDoc'].invalid && (fm['tipoDoc'].touched || submitted)}">
+                      <option value="DNI">DNI</option>
+                      <option value="CE">CE</option>
+                      <option value="RUC">RUC</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="nombre" class="form-label">Nombre Empleado:</label>
+                  <input class="form-control" formControlName="nombre" id="nombre" name="nombre"
+                     [ngClass]="{'is-invalid': fm['nombre'].invalid && (fm['nombre'].touched || submitted)}">
+                </div>
+                <div class="mb-3">
+                  <label for="apellidoP" class="form-label">Apellido Paterno</label>
+                  <input class="form-control" formControlName="apellidoP" id="apellidoP" name="apellidoP"
+                     [ngClass]="{'is-invalid': fm['apellidoP'].invalid && (fm['apellidoP'].touched || submitted)}">
+                </div>
+                <div class="mb-3">
+                  <label for="apellidoM" class="form-label">Apellido Materno</label>
+                  <input class="form-control" formControlName="apellidoM" id="apellidoM" name="apellidoM"
+                     [ngClass]="{'is-invalid': fm['apellidoM'].invalid && (fm['apellidoM'].touched || submitted)}">
+                </div>
+                <div class="mb-3">
+                  <label for="telefono" class="form-label">Telefono</label>
+                  <input class="form-control" formControlName="telefono" id="telefono" name="telefono"
+                     [ngClass]="{'is-invalid': fm['telefono'].invalid && (fm['telefono'].touched || submitted)}">
+                </div>
+                <div class="col-md-4 position-relative">
+                  <label for="idRol" class="form-label">Rol</label>
+                  <select class="form-select" formControlName="idRol" id="idRol" name="idRol"
+                     [ngClass]="{'is-invalid': fm['idRol'].invalid && (fm['idRol'].touched || submitted)}">
+                    <option value="">Seleccionar</option>
+                    @for (roles of roles; track $index) {
+                    <option value="{{roles.idRol}}">{{roles.nombreRol}}</option>
+                    }
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="usuario" class="form-label">Usuario</label>
+                  <input class="form-control" formControlName="usuario" id="usuario" name="usuario"
+                     [ngClass]="{'is-invalid': fm['usuario'].invalid && (fm['usuario'].touched || submitted)}">
+                </div>
+                <div class="mb-3">
+                  <label for="contrasena" class="form-label">Contraseña</label>
+                  <input class="form-control" formControlName="contrasena" id="contrasena" name="contrasena"
+                     [ngClass]="{'is-invalid': fm['contrasena'].invalid && (fm['contrasena'].touched || submitted)}">
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                    (click)="cancelarEdicionEmpleado()">Close</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

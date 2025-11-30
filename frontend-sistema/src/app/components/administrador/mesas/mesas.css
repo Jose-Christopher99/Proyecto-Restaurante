@@ -1,0 +1,44 @@
+.toast-notification {
+    /*Fija el elemento a la ventana de visualización*/
+    position: fixed;
+    /*Posición inferior y derecha*/
+    bottom: 20px;
+    right: 20px;
+    /*Estilos de apariencia*/
+    padding: 15px 25px;
+    /*Asegura que esté por encima de otros elementos*/
+    z-index: 1050;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/*Aseguramos que el contenedor de los mensajes no añada margenes no deseados*/
+.validation-message-container {
+    /*Ajusta el margen superior para que no toque el input-group*/
+    margin-top: -1rem;
+    margin-bottom: 1rem;
+    padding-left: 0.5rem;
+}
+
+/*Define el estilo base para el espacio que ocupará el mensaje*/
+.validation-space {
+    font-size: 0.85em;
+    height: 1.2em;
+    line-height: 1.2;
+}
+
+/*RESERVA DEL ESPACIO (invisible-filler)*/
+.invisible-filler {
+    /*Hace que el texto '.' sea invisible, pero el elemento sigue ocupando espacio*/
+    visibility: hidden;
+    /*Asegura que el relleno siempre sea un bloque para ocupar la altura*/
+    display: block !important;
+    /*Ajusta el color del fondo para que no se note si el input tiene color de fondo*/
+    background-color: transparent;
+}
+
+.input-group {
+    /*limita el ancho máximo del input-group*/
+    max-width: 400px;
+}

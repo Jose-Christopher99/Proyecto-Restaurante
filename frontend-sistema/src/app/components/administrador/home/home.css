@@ -1,0 +1,141 @@
+section{
+    background-color: #fbfbfb;
+}
+.banner {
+    background-color: #fef9ef;
+    margin: 30px 20px;
+    padding: 30px 40px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: visible;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    height: 200px;
+}
+
+.banner-admin {
+    background-color: #F3F3F3;
+}
+
+.textoban {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #3b3b3b;
+}
+
+.textoban h4 {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: #AA0001;
+    margin-bottom: 8px;
+}
+
+.textoban p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.textoban .fecha {
+    font-style: italic;
+    color: #777;
+    margin-top: 4px;
+}
+
+.imgban {
+    position: relative;
+}
+
+.imgban img {
+    width: 380px;
+    margin-right: 20px;
+    transition: transform 0.3s ease;
+}
+
+.imgban img:hover {
+    transform: translateY(20px) scale(1.05);
+}
+
+.formUser {
+    background-color: #fbfbfb;
+    box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    padding: 35px;
+}
+.inicio h3{
+    color: #AA0001;
+}
+.tablaView {
+    margin: 40px 20px;
+}
+
+.tablaView i {
+    margin: 5px;
+}
+
+.tablaView h5 {
+    color: #AA0001;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.table {
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+/* DISEÑO TABLA */
+.table thead th {
+    background-color: #F3F3F3;
+    color: black;
+    border: none;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    background-color: #f8f9fa;
+    transition: all 0.15s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #fff3e0;
+}
+
+.table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.btn-info {
+    background-color: #72a474;
+    border: none;
+    color: #fff;
+}
+
+.btn-info:hover {
+    background-color: #558357;
+    color: #fff;
+}
+
+.btn-danger {
+    background-color: #f00c23;
+    border: none;
+}
+
+.btn-danger:hover {
+    background-color: #bd0f20;
+}
+
+.btn {
+    transition: transform 0.12s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}

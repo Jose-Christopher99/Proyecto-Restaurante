@@ -1,0 +1,101 @@
+  <section>
+  @if (mensaje) {
+  <div class="alert alert-success toast-notification" role="alert">{{mensaje}}</div>
+  }
+  @if(mensajeError){
+    <div class="alert alert-danger toast-notification" role="alert"><i class="bi bi-exclamation-diamond-fill"></i>
+      {{mensajeError}}
+    </div>
+  }
+  <div class="parent">
+    <app-side-bar></app-side-bar>
+    <div class="div2">
+      <div class="inicio">
+        <h3>Gestión de Mesas</h3>
+        <p>Administra las mesas del restaurante</p>
+      </div>
+
+      <div>
+        <form [formGroup]="mesasForm" (ngSubmit)="createMesa()">
+          <div class="input-group mb-3">
+            <input type="text" class="form-control" formControlName="nro" id="nro" name="nro"
+            placeholder="Ingrese solo numeros"
+            [ngClass]="{'is-invalid':fp['nro'].invalid && (fp['nro'].touched || submittedEdit)}" >
+            <button class="btn btn-warning" type="submit">
+              <i class="fa-solid fa-plus"></i>Agregar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tablaView">
+        <h5><i class="fa-solid fa-users"></i>Mesas agregadas</h5>
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">MESA</th>
+              <th scope="col">DISPONIBILIDAD</th>
+              <th scope="col">ACCIÓN</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (mesa of mesaItem; track $index) {
+            <tr>
+              <td>{{mesa.idMesa}}</td>
+              <td>{{mesa.numero}}</td>
+              <td>{{mesa.disponibilidad}}</td>
+              <td>
+                <button class="btn btn-info  me-2" (click)="editarMesa(mesa)" ><i class="bi bi-pencil-square"></i></button>
+                <button class="btn btn-danger  me-2" (click)="deleteMesa(mesa)"><i class="bi bi-trash3-fill"></i></button>
+              </td>
+            </tr>
+          }
+          </tbody>
+        </table>
+        <div class="row">
+                      <div class="col-xs-12 col-12">
+                        <pagination [totalItems]="mesa.length"
+                        [itemsPerPage]="itemsPerPage"
+                        [previousText]="'&laquo; Anterior'"
+                        [nextText]="'Siguiente &raquo;'"
+                        (pageChanged)="pageChanged($event)">
+                      </pagination>
+                      </div>
+                    </div>
+      </div>
+      <div #modalMesas class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content">
+
+            <div class="modal-header">
+              <h5 class="modal-title">Editar Mesas</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <form [formGroup]="modalMesasForm" (ngSubmit)="updateMesa()">
+                <div class="mb-3">
+                  <label for="nro" class="form-label">Ingresa N° de Mesa</label>
+                  <input type="text" class="form-control" formControlName="nro" id="nro"
+                    [ngClass]="{'is-invalid':fm['nro'].invalid && (fm['nro'].touched || submittedEdit)}" />
+                </div>
+                <div class="col-md-4">
+                  <label for="disponiblidad" class="form-label">Categoría</label>
+                  <select class="form-select" formControlName="disponibilidad" id="disponiblidad">
+                    <option value="Disponible">Disponible</option>
+                    <option value="Ocupado">Ocupado</option>
+                    <option value="Reservado">Reservado</option>
+                  </select>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cancelarEdicionMesa()">Close</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

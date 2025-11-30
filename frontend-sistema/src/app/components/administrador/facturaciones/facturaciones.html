@@ -1,0 +1,158 @@
+<section class="section">
+ @if (mensaje) {
+  <div class="alert alert-success toast-notification" role="alert">{{ mensaje }}</div>
+  } @if(mensajeError){
+  <div class="alert alert-danger toast-notification" role="alert">
+    <i class="bi bi-exclamation-diamond-fill"></i>
+    {{ mensajeError }}
+  </div>
+  }
+  <div class="parent">
+    <app-side-bar></app-side-bar>
+    <div class="div2">
+      <div class="inicio">
+        <h3>Gestión de Facturación</h3>
+        <p>Administra las facturas generadas del restaurante</p>
+      </div>
+<!--
+      <div>
+          <form>
+          <div class="input-group mb-8">
+            <input
+              type="text"
+              class="form-control"
+              formControlName="tipoPago"
+              id="tipoPago"
+              placeholder="Ingrese el método de pago (solo letras)"/>
+            <button class="btn btn-warning" type="submit">
+              <i class="fa-solid fa-plus"></i> Agregar
+            </button>
+          </div>
+        </form>
+      </div>-->
+      <div class="tablaView">
+        <h5><i class="fa-solid fa-heart-circle-check"></i>Tabla de Facturas</h5>
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">N° ORDEN</th>
+              <th scope="col">COMPROBANTE</th>
+              <th scope="col">FECHA EMISION</th>
+              <th scope="col">HORA EMISION</th>
+              <th scope="col">MONTO TOTAL</th>
+              <th scope="col">ESTADO DE PAGO</th>
+              <th scope="col">ACCIONES</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (factura of facturaItem; track $index) {
+            <tr>
+              <td>{{factura.idFacturacion}}</td>
+              <td>{{factura.idOrden}}</td>
+              <td>{{factura.comprobante}}</td>
+              <td>{{factura.fechaEmision}}</td>
+              <td>{{factura.horaEmision}}</td>
+              <td>{{factura.montoTotal}}</td>
+              <td>{{factura.estadoPago}}</td>
+              <td>
+                <button class="btn btn-info me-2" (click)="mostrarFactura(factura)">
+                 <i class="bi bi-info-circle"></i>
+                </button>
+                <button class="btn btn-success me-2" [disabled]="factura.estadoPago !== 'PENDIENTE'" (click)="cancelarFacturacion(factura)">
+                  <i class="bi bi-cash-coin"></i>
+                </button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        <div class="row">
+          <div class="col-xs-12 col-12">
+            <pagination
+              [totalItems]="factura.length"
+              [itemsPerPage]="itemsPerPage"
+              [previousText]="'&laquo; Anterior'"
+              [nextText]="'Siguiente &raquo;'"
+              (pageChanged)="pageChanged($event)"
+            >
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--MODAL PARA VER EL DETALLE DE LA FACTURACIÓN-->
+    <div #modalFactura class="modal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" [formGroup]="modalFacturaForm">
+          <div class="modal-header">
+            <h5 class="modal-title">Informacion del Comprobante N° {{ fm['comprobante'].value}}</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-4">
+              <h6>Datos de la factura</h6>
+              <hr class="mt-1">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="mb-2">
+                    <label for="nombreCliente" class="form-label fw-bold">Cliente:</label>
+                    <input type="text" class="form-control form-control-sm" formControlName="nombreCliente" id="nombreCliente"/>
+                  </div>
+                  <div class="mb-2">
+                    <label for="metodoPago" class="form-label fw-bold">Método de Pago:</label>
+                    <input type="text" class="form-control form-control-sm" formControlName="metodoPago" id="metodoPago"/>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mb-2">
+                    <label for="estadoPago" class="form-label fw-bold">Estado de Cobro:</label>
+                    <input type="text" class="form-control form-control-sm" formControlName="estadoPago" id="estadoPago"/>
+                  </div>
+                  <div class="mb-2">
+                    <label for="montoTotal" class="form-label fw-bold">Monto Total:</label>
+                    <input type="text" class="form-control form-control-sm" formControlName="montoTotal" id="montoTotal"
+                      value="S/ {{ fm['montoTotal'].value | number:'1.2-2' }}" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <h6><i class="bi bi-list-ol me-2"></i>Detalles de los Productos</h6>
+              <hr class="mt-1">
+              <table class="table table-sm table-striped align-middle">
+                <thead class="table-dark">
+                  <tr>
+                    <th scope="col">Producto</th>
+                    <th scope="col" class="text-center">Cantidad</th>
+                    <th scope="col" class="text-end">Dscto. Aplicado</th>
+                    <th scope="col" class="text-end">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (detalle of detalleFactura; track $index) {
+                  <tr>
+                    <td>{{ detalle.nombreProducto }}</td>
+                    <td class="text-center">{{ detalle.cantidad }}</td>
+                    <td class="text-end">S/ {{ detalle.descuentoAplicado | number:'1.2-2' }}</td>
+                    <td class="text-end">S/ {{ detalle.subtotal | number:'1.2-2' }}</td>
+                  </tr>
+                  }
+                  @empty {
+                  <tr>
+                    <td colspan="4" class="text-center text-muted">No se encontraron detalles de productos.</td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cancelarVistaDetalle()">Cerrar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

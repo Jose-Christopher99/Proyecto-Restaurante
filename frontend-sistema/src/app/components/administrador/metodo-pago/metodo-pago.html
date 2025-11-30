@@ -1,0 +1,124 @@
+<section class="section">
+  @if (mensaje) {
+  <div class="alert alert-success toast-notification" role="alert">{{ mensaje }}</div>
+  } @if(mensajeError){
+  <div class="alert alert-danger toast-notification" role="alert">
+    <i class="bi bi-exclamation-diamond-fill"></i>
+    {{ mensajeError }}
+  </div>
+  }
+  <div class="parent">
+    <app-side-bar></app-side-bar>
+    <div class="div2">
+      <div class="inicio">
+        <h3>Gestión de Metodos de Pago</h3>
+        <p>Administra los diferentes metodos de pago del restaurante</p>
+      </div>
+
+      <div>
+        <form [formGroup]="metodoForm" (ngSubmit)="createMetodo()">
+          <div class="input-group mb-8">
+            <input
+              type="text"
+              class="form-control"
+              formControlName="tipoPago"
+              id="tipoPago"
+              placeholder="Ingrese el método de pago (solo letras)"
+              [ngClass]="{
+                'is-invalid': fc['tipoPago'].invalid && (fc['tipoPago'].touched || submitted)
+              }"
+            />
+            <button class="btn btn-warning" type="submit">
+              <i class="fa-solid fa-plus"></i> Agregar
+            </button>
+          </div>
+        </form>
+      </div>
+      <div class="tablaView">
+        <h5><i class="fa-solid fa-heart-circle-check"></i>Métodos agregados</h5>
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">MÉTODO DE PAGO</th>
+              <th scope="col">ACCIONES</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (metodo of metodoItem; track $index) {
+            <tr>
+              <td>{{ metodo.idMetodo }}</td>
+              <td>{{ metodo.tipoPago }}</td>
+              <td>
+                <button class="btn btn-info me-2" (click)="editarMetodo(metodo)">
+                  <i class="bi bi-pencil-square"></i>
+                </button>
+                <button class="btn btn-danger me-2" (click)="delete(metodo)">
+                  <i class="bi bi-trash3-fill"></i>
+                </button>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        <div class="row">
+          <div class="col-xs-12 col-12">
+            <pagination
+              [totalItems]="metodo.length"
+              [itemsPerPage]="itemsPerPage"
+              [previousText]="'&laquo; Anterior'"
+              [nextText]="'Siguiente &raquo;'"
+              (pageChanged)="pageChanged($event)"
+            >
+            </pagination>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div #modalMetodo class="modal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Editar Método de Pago</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <form [formGroup]="modalMetodoForm" (ngSubmit)="updateMetodo()">
+              <div class="mb-3">
+                <label for="tipoPago" class="form-label">Nombre del Método</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="tipoPago"
+                  id="tipoPago"
+                  [ngClass]="{
+                    'is-invalid':
+                      fm['tipoPago'].invalid && (fm['tipoPago'].touched || submittedEdit)
+                  }"
+                />
+              </div>
+
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal"
+                  (click)="cancelarEdicionMetodo()"
+                >
+                  Close
+                </button>
+                <button type="submit" class="btn btn-primary">Guardar</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

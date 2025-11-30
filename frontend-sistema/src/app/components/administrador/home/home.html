@@ -1,0 +1,20 @@
+<section>
+    <div class="parent">
+      <app-side-bar></app-side-bar>
+        <div class="div2">
+            <div class="banner banner-admin">
+                <div class="textoban">
+                    <h4>¡Hola, administrador!</h4>
+                    <p>Listo para gestionar el día de hoy</p>
+                    <p class="fecha">{{fechaActual | date: "EEEE d 'de' MMMM, y - h:mm a"}}</p>
+                </div>
+                <div class="imgban">
+                    <img src="" alt="Administrador">
+                </div>
+            </div>
+           <button type="button" class="btn btn-secondary me-4"(click)="irFacturas()"><i class="bi bi-receipt me-2"></i>Facturas</button>
+           <button type="button" class="btn btn-dark me-4" (click)="irClientes()"><i class="bi bi-people me-2"></i>Clientes</button>
+        </div>
+    </div>
+</section>
+<router-outlet/>

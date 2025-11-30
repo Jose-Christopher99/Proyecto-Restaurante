@@ -1,0 +1,274 @@
+<!--FORMULARIO PARA CATEGORIAS-->
+<section>
+  @if (mensaje) {
+  <div class="alert alert-success toast-notification" role="alert">{{mensaje}}</div>
+  }
+  @if(mensajeError){
+    <div class="alert alert-danger toast-notification" role="alert"><i class="bi bi-exclamation-diamond-fill"></i>
+      {{mensajeError}}
+    </div>
+  }
+  <div class="parent">
+    <app-side-bar></app-side-bar>
+    <div class="div2">
+      <div class="categorias">
+
+        <div class="inicio">
+          <h3>Gestión de Categorías</h3>
+          <p>Administra la diversidad de menús</p>
+        </div>
+
+        <div>
+          <form [formGroup]="categoriaForm" (ngSubmit)="createCategoria()">
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" formControlName="nombre" id="nombre"
+                placeholder="Ingrese el nombre de la categoría"
+                [ngClass]="{'is-invalid':fc['nombre'].invalid && (fc['nombre'].touched || submitted)}" />
+              <button class="btn btn-warning" type="submit"><i class="fa-solid fa-plus"></i> Agregar
+              </button>
+            </div>
+            <div class="validation-message-container">
+              @if (fc['nombre'].invalid && (fc['nombre'].touched || submitted)) {
+              @if (fc['nombre'].hasError('required')) {
+              <div class="invalid-feedback d-block validation-space">Se requiere nombre de la categoria</div>
+              }@if (fc['nombre'].hasError('minlength')) {
+              <div class="invalid-feedback d-block validation-space">El nombre de la categoria debe tener minimo 4
+                caracteres</div>
+              }@if (fc['nombre'].hasError('maxlength')) {
+              <div class="invalid-feedback d-block validation-space">El nombre de la categoria debe tener maximo 10
+                caracteres</div>
+              }@if (fc['nombre'].hasError('pattern')) {
+              <div class="invalid-feedback d-block validation-space">No se aceptan numeros ni espacios en blanco</div>
+              }
+              }
+              @else {
+              <div class="invisible-filler validation-space">.</div>
+              }
+            </div>
+          </form>
+        </div>
+
+        <div class="tablaView">
+          <h5><i class="fa-solid fa-heart-circle-check"></i>Categorías agregadas</h5>
+
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">NOMBRE</th>
+                <th scope="col">ACCIONES</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (categoria of categoriaItem; track $index) {
+              <tr>
+                <td>{{categoria.idCategoria}}</td>
+                <td>{{categoria.nombre}}</td>
+                <td>
+                  <button class="btn btn-info me-2" (click)="editarCategoria(categoria)"><i
+                      class="bi bi-pencil-square"></i></button>
+                  <button class="btn btn-danger me-2" (click)="delete(categoria)"><i
+                      class="bi bi-trash3-fill"></i></button>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+                    <div class="row">
+                      <div class="col-xs-12 col-12">
+                        <pagination [totalItems]="categoria.length"
+                        [itemsPerPage]="itemsPerPage"
+                        [previousText]="'&laquo; Anterior'"
+                        [nextText]="'Siguiente &raquo;'"
+                        (pageChanged)="pageChanged($event)">
+                      </pagination>
+                      </div>
+                    </div>
+        </div>
+      </div>
+      <!--VENTANA MODAL PARA EDITAR CATEGORIAS-->
+      <div #modalCategoria class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content">
+
+            <div class="modal-header">
+              <h5 class="modal-title">Editar Categoria</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <form [formGroup]="modalCategoriaForm" (ngSubmit)="updateCategoria()">
+                <div class="mb-3">
+                  <label for="nombre" class="form-label">Nombre de la categoría</label>
+                  <input type="text" class="form-control" formControlName="nombre" id="nombre"
+                    [ngClass]="{'is-invalid':fm['nombre'].invalid && (fm['nombre'].touched || submittedEdit)}" />
+                  @if (fm['nombre'].hasError('required')) {
+                  <div class="invalid-feedback">Se requiere nombre de la categoria</div>
+                  }@if (fm['nombre'].hasError('minlength')) {
+                  <div class="invalid-feedback">El nombre de la categoria debe tener minimo 4 caracteres</div>
+                  }@if (fm['nombre'].hasError('maxlength')) {
+                  <div class="invalid-feedback">El nombre de la categoria debe tener maximo 10 caracteres</div>
+                  }@if (fm['nombre'].hasError('pattern')) {
+                  <div class="invalid-feedback">No se aceptan numeros ni espacios en blanco</div>
+                  }
+                </div>
+
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cancelarEdicionCategoria()">Close</button>
+                  <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--FORMULARIO PARA PRODUCTOS-->
+      <div class="menu">
+        <div class="inicio">
+          <h3>Gestión de Productos</h3>
+          <p>Administra el menú del restaurante</p>
+        </div>
+        <div class="formUser">
+          <form [formGroup]="productoForm" class="row g-3" (ngSubmit)="createProducto()">
+            <div class="col-md-5">
+              <label for="nombreProducto" class="form-label">Nombre</label>
+              <input type="text" class="form-control" formControlName="nombreProducto" id="nombreProducto" name="nombreProducto"
+              [ngClass]="{'is-invalid': fp['nombreProducto'].invalid && (fp['nombreProducto'].touched || submitted)}"
+              placeholder="Ingresar solo letras ej. 'Sopa'"/>
+            </div>
+            <div class="col-md-7">
+              <label for="imagen" class="form-label">Imagen</label>
+              <input class="form-control" type="file" formControlName="imagen" id="imagen" name="imagen"
+              [ngClass]="{'is-invalid': fp['imagen'].invalid && (fp['imagen'].touched || submitted)}"/>
+            </div>
+            <div class="col-md-4">
+              <label for="stock" class="form-label">Stock</label>
+              <input type="text" class="form-control" formControlName="stock" id="stock" name="stock"
+              [ngClass]="{'is-invalid': fp['stock'].invalid && (fp['stock'].touched || submitted)}"
+              placeholder="Ingrese solo numeros"/>
+            </div>
+            <div class="col-md-4">
+              <label for="precioUni" class="form-label">Precio unitario</label>
+              <input type="text" class="form-control" id="precioUni" formControlName="precioUni" name="precioUni"
+              [ngClass]="{'is-invalid': fp['precioUni'].invalid && (fp['precioUni'].touched || submitted)}"/>
+            </div>
+            <div class="col-md-4">
+              <label for="categoriaId" class="form-label">Categoría</label>
+              <select class="form-select" formControlName="categoriaId" id="categoriaId"
+              [ngClass]="{'is-invalid': fp['categoriaId'].invalid && (fp['categoriaId'].touched || submitted)}">
+                <option value="">Seleccionar</option>
+                @for (categoria of categoria; track $index) {
+                <option value="{{categoria.idCategoria}}">{{categoria.nombre}}</option>
+                }
+              </select>
+            </div>
+             <div class="col-md-20">
+                    <label for="descripcion" class="form-label">Añade una description del producto</label>
+                    <textarea rows="2" cols="10" class="form-control" formControlName="descripcion" id="descripcion" name="descripcion"
+                      [ngClass]="{'is-invalid': fp['descripcion'].invalid && (fp['descripcion'].touched || submitted)}"
+                      placeholder="Ingresar solo letras" ></textarea>
+                  </div>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button class="btn btn-warning" type="submit">Agregar</button>
+            </div>
+          </form>
+        </div>
+        <div class="tablaView">
+          <h5><i class="fa-solid fa-users"></i>Productos agregados</h5>
+
+          <table class="table mt-3">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Precio</th>
+                <th scope="col" colspan="2">ACCION</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (producto of productoItem; track $index) {
+              <tr>
+                <td>{{producto.idProducto}}</td>
+                <td>{{producto.nombre}}</td>
+                <td>{{producto.stock}}</td>
+                <td>{{producto.precioUni}}</td>
+                <td>
+                  <button class="btn btn-info me-2" (click)="editarProducto(producto)"><i class="bi bi-pencil-square"></i></button>
+                  <button class="btn btn-danger me-2" (click)="deleteProducto(producto)"><i class="bi bi-trash3-fill"></i></button>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+          <div class="row">
+            <div class="col-xs-12 col-12">
+              <pagination [totalItems]="producto.length" [itemsPerPage]="itemsPerPage" [previousText]="'&laquo; Anterior'"
+                [nextText]="'Siguiente &raquo;'" (pageChanged)="pageChangedP($event)">
+              </pagination>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--MODAL PARA EDITAR PRODUCTOS-->
+      <div #modalProducto class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content">
+
+            <div class="modal-header">
+              <h5 class="modal-title">Editar Producto</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+              <form [formGroup]="modalProductoForm" (ngSubmit)="updateProducto()" >
+                <div class="mb-3">
+                  <div class="col-12 mb-3">
+                    <label for="nombreProducto" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" formControlName="nombreProducto" id="nombreProducto" name="nombreProducto"
+                    [ngClass]="{'is-invalid': fmp['nombreProducto'].invalid && (fmp['nombreProducto'].touched || submitted)}"/>
+                  </div>
+                  <div class="col-12 mb-3">
+                    <label for="imagen" class="form-label">Imagen</label>
+                    <input class="form-control" type="file" formControlName="imagen" id="imagen" name="imagen"
+                    [ngClass]="{'is-invalid': fmp['imagen'].invalid && (fmp['imagen'].touched || submitted)}"/>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="stock" class="form-label">Stock</label>
+                    <input type="text" class="form-control" formControlName="stock" id="stock" name="stock"
+                    [ngClass]="{'is-invalid': fmp['stock'].invalid && (fmp['stock'].touched || submitted)}"/>
+                  </div>
+                  <div class="col-md-4" style="margin-top: 10px;">
+                    <label for="precioUni" class="form-label">Precio unitario</label>
+                    <input type="text" class="form-control" id="precioUni" formControlName="precioUni" name="precioUni"
+                    [ngClass]="{'is-invalid': fmp['precioUni'].invalid && (fmp['precioUni'].touched || submitted)}"/>
+                  </div>
+                  <div class="col-md-4" style="margin-top: 10px;">
+                    <label for="categoriaId" class="form-label">Categoría</label>
+                    <select class="form-select" formControlName="categoriaId" id="categoriaId"
+                      [ngClass]="{'is-invalid': fmp['categoriaId'].invalid && (fmp['categoriaId'].touched || submitted)}">
+                      <option value="">Seleccionar</option>
+                      @for (categoria of categoria; track $index) {
+                      <option value="{{categoria.idCategoria}}">{{categoria.nombre}}</option>
+                      }
+                    </select>
+                  </div>
+                  <div class="col-md-10" style="margin-top: 10px;">
+                    <label for="descripcion" class="form-label">Añade una description del producto</label>
+                    <textarea rows="2" cols="30" class="form-control" formControlName="descripcion" id="descripcion" name="descripcion"
+                      [ngClass]="{'is-invalid': fmp['descripcion'].invalid && (fmp['descripcion'].touched || submitted)}"
+                      placeholder="Ingresar solo letras" ></textarea>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" (click)="cancelarEdicionProducto()">Close</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
